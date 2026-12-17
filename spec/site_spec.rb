@@ -117,6 +117,20 @@ describe 'Piwik::Site' do
     end
   end
 
+  describe '#row_evolution' do
+    it 'requests row evolution for the site' do
+      Piwik::API.should_receive(:getRowEvolution).with(hash_including(
+        :idSite => 1, :period => :day, :date => 'last30',
+        :apiModule => 'Referrers', :apiAction => 'getAIAssistants', :label => 'ChatGPT'))
+      build(:site).row_evolution('Referrers', 'getAIAssistants', :label => 'ChatGPT')
+    end
+
+    it 'lets params override defaults' do
+      Piwik::API.should_receive(:getRowEvolution).with(hash_including(:period => :week, :date => 'last12'))
+      build(:site).row_evolution('VisitTime', 'getByDayOfWeek', :period => :week, :date => 'last12')
+    end
+  end
+
   describe '#goals' do
     subject { build(:site).goals }
 

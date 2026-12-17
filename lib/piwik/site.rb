@@ -49,6 +49,18 @@ module Piwik
       Piwik::SEO.getRank(:url => self.main_url)
     end
 
+    # Returns the evolution over time of every row (or a single row, via <tt>:label</tt>) of a report.
+    #
+    #   site.row_evolution('Referrers', 'getAIAssistants', :label => 'ChatGPT')
+    #
+    # Defaults to daily values for the last 30 days; override with <tt>:period</tt> and <tt>:date</tt>.
+    def row_evolution(api_module, api_action, params = {})
+      Piwik::API.getRowEvolution({
+        :idSite => id, :period => :day, :date => 'last30',
+        :apiModule => api_module, :apiAction => api_action
+      }.merge(params))
+    end
+
     # Gives read access (<tt>'view'</tt>) to the supplied user login for the current site.
     def give_view_access_to(login)
       give_access_to(:view, login)

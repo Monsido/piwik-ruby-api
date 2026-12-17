@@ -6,6 +6,7 @@ module Piwik
       getModel
       getOsFamilies
       getOsVersions
+      getBrowsers
       getBrowserVersions
       getBrowserFamilies
       getBrowserEngines

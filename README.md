@@ -83,7 +83,7 @@ You can have a look at [site_spec.rb](https://github.com/piwik/piwik-ruby-api/bl
 
 Every method accepts `:period`, `:date` and `:segment` overrides. The AI assistant reports need a Matomo
 version that ships them. When using the native API, call them by their exact names
-(`Piwik::Referrers.getAIAssistants`), since `get_ai_assistants` would be sent as `getAiAssistants`.
+(`Piwik::Referrers.getAIAssistants`): `get_ai_assistants` camelizes to `getAiAssistants` and raises `NoMethodError`.
 
 ### Use the 'native' API
 This client also allows you to interact with the API the way its designers wanted it. Any method in the [api reference](http://piwik.org/docs/analytics-api/reference/) is made available almost verbatim:

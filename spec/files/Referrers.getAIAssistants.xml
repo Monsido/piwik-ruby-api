@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<result>
+	<row>
+		<label>ChatGPT</label>
+		<nb_visits>42</nb_visits>
+		<nb_uniq_visitors>38</nb_uniq_visitors>
+		<nb_actions>97</nb_actions>
+		<idsubdatatable>1</idsubdatatable>
+	</row>
+	<row>
+		<label>Perplexity</label>
+		<nb_visits>17</nb_visits>
+		<nb_uniq_visitors>15</nb_uniq_visitors>
+		<nb_actions>31</nb_actions>
+		<idsubdatatable>2</idsubdatatable>
+	</row>
+	<row>
+		<label>Gemini</label>
+		<nb_visits>9</nb_visits>
+		<nb_uniq_visitors>9</nb_uniq_visitors>
+		<nb_actions>12</nb_actions>
+		<idsubdatatable>3</idsubdatatable>
+	</row>
+</result>

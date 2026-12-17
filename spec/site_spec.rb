@@ -73,6 +73,62 @@ describe 'Piwik::Site' do
     it { subject.search_engines.size.should eq(7) }
     it { subject.search_engines_count.should eq(7) }
     it { subject.socials.size.should eq(0) }
+    it { subject.ai_assistants.size.should eq(3) }
+    it { subject.ai_assistants_count.should eq(3) }
+    it { subject.ai_assistant_entry_urls(1).size.should eq(2) }
+    it { subject.ai_assistant_entry_titles(1).size.should eq(2) }
+    it 'passes segment and overrides through to AI assistants' do
+      Piwik::Referrers.should_receive(:getAIAssistants)
+        .with(hash_including(:idSite => 1, :period => :month, :segment => 'deviceType==smartphone'))
+      subject.ai_assistants(:period => :month, :segment => 'deviceType==smartphone')
+    end
+    it 'sends the subtable id for AI assistant entry pages' do
+      Piwik::Referrers.should_receive(:getEntryPageUrlsForAIAssistant).with(hash_including(:idSite => 1, :idSubtable => 2))
+      subject.ai_assistant_entry_urls(2)
+    end
+  end
+
+  describe '#frequency' do
+    subject { build(:site).frequency }
+
+    it { subject.summary.should be_a(Piwik::VisitFrequency) }
+    it { subject.summary.nb_visits_returning.should eq(0) }
+  end
+
+  describe '#visit_time' do
+    subject { build(:site).visit_time }
+
+    it { subject.per_local_time.size.should eq(8) }
+    it { subject.per_server_time.size.should eq(5) }
+    it { subject.by_day_of_week.size.should eq(7) }
+  end
+
+  describe '#visitor_interest' do
+    subject { build(:site).visitor_interest }
+
+    it { subject.per_visit_duration.size.should eq(10) }
+    it { subject.per_page.size.should eq(10) }
+    it { subject.by_days_since_last.size.should eq(15) }
+    it { subject.by_visit_count.size.should eq(14) }
+    it 'passes segment through' do
+      Piwik::VisitorInterest.should_receive(:getNumberOfVisitsPerVisitDuration)
+        .with(hash_including(:idSite => 1, :segment => 'visitorType==new'))
+      subject.per_visit_duration(:segment => 'visitorType==new')
+    end
+  end
+
+  describe '#row_evolution' do
+    it 'requests row evolution for the site' do
+      Piwik::API.should_receive(:getRowEvolution).with(hash_including(
+        :idSite => 1, :period => :day, :date => 'last30',
+        :apiModule => 'Referrers', :apiAction => 'getAIAssistants', :label => 'ChatGPT'))
+      build(:site).row_evolution('Referrers', 'getAIAssistants', :label => 'ChatGPT')
+    end
+
+    it 'lets params override defaults' do
+      Piwik::API.should_receive(:getRowEvolution).with(hash_including(:period => :week, :date => 'last12'))
+      build(:site).row_evolution('VisitTime', 'getByDayOfWeek', :period => :week, :date => 'last12')
+    end
   end
 
   describe '#goals' do

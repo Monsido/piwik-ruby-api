@@ -70,6 +70,21 @@ Fastest way to get to know the client is by using the Piwik::Site wrapper class:
 Not all methods are implemented on the wrapper class, although if you find yourself adding methods, please submit a pull request.
 You can have a look at [site_spec.rb](https://github.com/piwik/piwik-ruby-api/blob/master/spec/site_spec.rb) for an up-to-date list of available methods.
 
+### Visitor insights
+
+    site.referrers.ai_assistants                # visits from AI assistants (ChatGPT, Perplexity, ...)
+    site.referrers.ai_assistants_count
+    site.referrers.ai_assistant_entry_urls(id)  # entry pages for one assistant (its idsubdatatable)
+    site.referrers.ai_assistant_entry_titles(id)
+    site.frequency.summary                      # new vs returning visitors
+    site.visit_time.by_day_of_week              # also per_local_time, per_server_time
+    site.visitor_interest.per_visit_duration    # also per_page, by_days_since_last, by_visit_count
+    site.row_evolution('Referrers', 'getAIAssistants', :label => 'ChatGPT') # trend line for a row
+
+Every method accepts `:period`, `:date` and `:segment` overrides. The AI assistant reports need a Matomo
+version that ships them. When using the native API, call them by their exact names
+(`Piwik::Referrers.getAIAssistants`): `get_ai_assistants` camelizes to `getAiAssistants` and raises `NoMethodError`.
+
 ### Use the 'native' API
 This client also allows you to interact with the API the way its designers wanted it. Any method in the [api reference](http://piwik.org/docs/analytics-api/reference/) is made available almost verbatim:
 

@@ -40,10 +40,25 @@ module Piwik
     api_scope :language, :class_name => 'UserLanguage'
     api_scope :users_flow
     api_scope :events
+    api_scope :frequency, :class_name => 'VisitFrequency'
+    api_scope :visit_time
+    api_scope :visitor_interest
 
     # Returns search engine information for site home
     def seo_info
       Piwik::SEO.getRank(:url => self.main_url)
+    end
+
+    # Returns the evolution over time of every row (or a single row, via <tt>:label</tt>) of a report.
+    #
+    #   site.row_evolution('Referrers', 'getAIAssistants', :label => 'ChatGPT')
+    #
+    # Defaults to daily values for the last 30 days; override with <tt>:period</tt> and <tt>:date</tt>.
+    def row_evolution(api_module, api_action, params = {})
+      Piwik::API.getRowEvolution({
+        :idSite => id, :period => :day, :date => 'last30',
+        :apiModule => api_module, :apiAction => api_action
+      }.merge(params))
     end
 
     # Gives read access (<tt>'view'</tt>) to the supplied user login for the current site.

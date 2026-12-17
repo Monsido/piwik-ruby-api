@@ -7,3 +7,4 @@ nbproject
 Gemfile.lock
 .DS_Store
 coverage
+docs/superpowers/

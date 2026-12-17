@@ -88,6 +88,35 @@ describe 'Piwik::Site' do
     end
   end
 
+  describe '#frequency' do
+    subject { build(:site).frequency }
+
+    it { subject.summary.should be_a(Piwik::VisitFrequency) }
+    it { subject.summary.nb_visits_returning.should eq(0) }
+  end
+
+  describe '#visit_time' do
+    subject { build(:site).visit_time }
+
+    it { subject.per_local_time.size.should eq(8) }
+    it { subject.per_server_time.size.should eq(5) }
+    it { subject.by_day_of_week.size.should eq(7) }
+  end
+
+  describe '#visitor_interest' do
+    subject { build(:site).visitor_interest }
+
+    it { subject.per_visit_duration.size.should eq(10) }
+    it { subject.per_page.size.should eq(10) }
+    it { subject.by_days_since_last.size.should eq(15) }
+    it { subject.by_visit_count.size.should eq(14) }
+    it 'passes segment through' do
+      Piwik::VisitorInterest.should_receive(:getNumberOfVisitsPerVisitDuration)
+        .with(hash_including(:idSite => 1, :segment => 'visitorType==new'))
+      subject.per_visit_duration(:segment => 'visitorType==new')
+    end
+  end
+
   describe '#goals' do
     subject { build(:site).goals }
 

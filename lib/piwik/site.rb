@@ -40,6 +40,9 @@ module Piwik
     api_scope :language, :class_name => 'UserLanguage'
     api_scope :users_flow
     api_scope :events
+    api_scope :frequency, :class_name => 'VisitFrequency'
+    api_scope :visit_time
+    api_scope :visitor_interest
 
     # Returns search engine information for site home
     def seo_info

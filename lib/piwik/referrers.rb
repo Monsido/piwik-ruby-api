@@ -19,6 +19,10 @@ module Piwik
       getNumberOfDistinctCampaigns
       getNumberOfDistinctWebsites
       getNumberOfDistinctWebsitesUrls
+      getAIAssistants
+      getEntryPageUrlsForAIAssistant
+      getEntryPageTitlesForAIAssistant
+      getNumberOfDistinctAIAssistants
     }
     
     scoped_methods do
@@ -60,6 +64,22 @@ module Piwik
 
       def campaigns params = {}
         getCampaigns(defaults.merge(params))
+      end
+
+      def ai_assistants params = {}
+        getAIAssistants(defaults.merge(params))
+      end
+
+      def ai_assistants_count params = {}
+        getNumberOfDistinctAIAssistants(defaults.merge(params)).value
+      end
+
+      def ai_assistant_entry_urls id_subtable, params = {}
+        getEntryPageUrlsForAIAssistant(defaults.merge(params).merge(:idSubtable => id_subtable))
+      end
+
+      def ai_assistant_entry_titles id_subtable, params = {}
+        getEntryPageTitlesForAIAssistant(defaults.merge(params).merge(:idSubtable => id_subtable))
       end
     end
   end

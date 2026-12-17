@@ -73,6 +73,19 @@ describe 'Piwik::Site' do
     it { subject.search_engines.size.should eq(7) }
     it { subject.search_engines_count.should eq(7) }
     it { subject.socials.size.should eq(0) }
+    it { subject.ai_assistants.size.should eq(3) }
+    it { subject.ai_assistants_count.should eq(3) }
+    it { subject.ai_assistant_entry_urls(1).size.should eq(2) }
+    it { subject.ai_assistant_entry_titles(1).size.should eq(2) }
+    it 'passes segment and overrides through to AI assistants' do
+      Piwik::Referrers.should_receive(:getAIAssistants)
+        .with(hash_including(:idSite => 1, :period => :month, :segment => 'deviceType==smartphone'))
+      subject.ai_assistants(:period => :month, :segment => 'deviceType==smartphone')
+    end
+    it 'sends the subtable id for AI assistant entry pages' do
+      Piwik::Referrers.should_receive(:getEntryPageUrlsForAIAssistant).with(hash_including(:idSite => 1, :idSubtable => 2))
+      subject.ai_assistant_entry_urls(2)
+    end
   end
 
   describe '#goals' do

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<result>
+	<row>
+		<label>https://mysite.com/pricing</label>
+		<nb_visits>30</nb_visits>
+	</row>
+	<row>
+		<label>https://mysite.com/docs/setup</label>
+		<nb_visits>12</nb_visits>
+	</row>
+</result>

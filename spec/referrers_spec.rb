@@ -43,4 +43,20 @@ describe 'Piwik::Referrers' do
   describe "#get_urls_for_social" do
     it { subject.get_urls_for_social(params).size.should eq(0) }
   end
+
+  describe "#getAIAssistants" do
+    assert_data_integrity(:getAIAssistants, :size => 3)
+  end
+
+  describe "#getEntryPageUrlsForAIAssistant" do
+    assert_data_integrity(:getEntryPageUrlsForAIAssistant, :size => 2)
+  end
+
+  describe "#getEntryPageTitlesForAIAssistant" do
+    assert_data_integrity(:getEntryPageTitlesForAIAssistant, :size => 2)
+  end
+
+  describe "#getNumberOfDistinctAIAssistants" do
+    it { subject.getNumberOfDistinctAIAssistants(params).value.to_i.should eq(3) }
+  end
 end
